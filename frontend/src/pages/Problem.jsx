@@ -4,6 +4,7 @@ import CodeEditor from '../components/CodeEditor';
 import TestResults from '../components/TestResults';
 import React from 'react';
 import { useCallback } from 'react';
+import { API } from '../api';
 
 export default function Problem() {
   const { id } = useParams();
@@ -14,7 +15,7 @@ export default function Problem() {
   const [isRunning, setIsRunning] = useState(false);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/problems/${id}`)
+    fetch(`${API}/problems/${id}`)
       .then((response) => response.json())
       .then((data) => {
         setProblem(data);
@@ -39,10 +40,11 @@ export default function Problem() {
       if (isSubmit) headers.Authorization = `Bearer ${token}`;
 
       try {
-        const response = await fetch(
-          `http://localhost:3000/problems/${id}/${path}`,
-          { method: 'POST', headers, body: JSON.stringify({ code }) },
-        );
+        const response = await fetch(`${API}/problems/${id}/${path}`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ code }),
+        });
         if (response.status === 401) {
           setResult(null);
           setRunError('Log in to submit your code.');

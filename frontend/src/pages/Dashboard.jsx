@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, Navigate } from 'react-router-dom';
+import { API } from '../api';
 
-const API = 'http://localhost:3000';
 const XP_PER_LEVEL = 100;
 const DIFFICULTIES = ['easy', 'medium', 'hard'];
 

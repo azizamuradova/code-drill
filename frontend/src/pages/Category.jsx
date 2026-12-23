@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { API } from '../api';
 
 export default function Category() {
   const [problems, setProblems] = useState([]);
@@ -10,21 +11,21 @@ export default function Category() {
   const category = categories.find((item) => item.id === Number(id));
 
   useEffect(() => {
-    fetch(`http://localhost:3000/categories/${id}/problems`)
+    fetch(`${API}/categories/${id}/problems`)
       .then((response) => response.json())
       .then((data) => setProblems(data));
   }, [id]);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/categories`)
+    fetch(`${API}/categories`)
       .then((response) => response.json())
       .then((data) => setCategories(data));
   }, []);
 
   return (
-    <div className="page">
-      <div className="container layout-sidebar">
-        <aside className="card side-nav">
+    <div className='page'>
+      <div className='container layout-sidebar'>
+        <aside className='card side-nav'>
           <h4>Categories</h4>
           {categories.map((item) => (
             <Link
@@ -37,15 +38,15 @@ export default function Category() {
           ))}
         </aside>
         <section>
-          <div className="breadcrumb">
-            <Link to="/categories">Problems</Link>
+          <div className='breadcrumb'>
+            <Link to='/categories'>Problems</Link>
             <span>/</span>
             <span>{category?.name}</span>
           </div>
-          <div className="page-head" style={{ marginBottom: '20px' }}>
+          <div className='page-head' style={{ marginBottom: '20px' }}>
             <div>
-              <div className="row">
-                <span className="cat-icon" style={{ '--c': '#7c3aed' }}>
+              <div className='row'>
+                <span className='cat-icon' style={{ '--c': '#7c3aed' }}>
                   {category?.name.slice(0, 1)}
                 </span>
                 <h1>{category?.name}</h1>
@@ -54,27 +55,27 @@ export default function Category() {
             </div>
           </div>
 
-          <div className="card">
-            <ul className="problem-list">
+          <div className='card'>
+            <ul className='problem-list'>
               {problems.map((item) => (
-                <li key={item.id} className="problem-item">
-                  <span className="check">
+                <li key={item.id} className='problem-item'>
+                  <span className='check'>
                     <svg
                       width={12}
                       height={12}
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3.5"
+                      viewBox='0 0 24 24'
+                      fill='none'
+                      stroke='currentColor'
+                      strokeWidth='3.5'
                     >
-                      <path d="M5 12l5 5L20 7" />
+                      <path d='M5 12l5 5L20 7' />
                     </svg>
                   </span>
                   <div>
-                    <Link to={`/problems/${item.id}`} className="title">
+                    <Link to={`/problems/${item.id}`} className='title'>
                       {item.name}
                     </Link>
-                    <div className="desc">{item.description}</div>
+                    <div className='desc'>{item.description}</div>
                   </div>
                   <span className={`badge ${item.difficulty} hide-sm`}>
                     {item.difficulty}

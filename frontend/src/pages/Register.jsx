@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import { API } from '../api';
 
 export default function Register() {
   const [username, setUsername] = useState('');
@@ -13,7 +14,7 @@ export default function Register() {
     event.preventDefault();
     setError(null);
 
-    const response = await fetch('http://localhost:3000/users/register', {
+    const response = await fetch(`${API}/users/register`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password }),

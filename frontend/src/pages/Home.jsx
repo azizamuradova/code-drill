@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import CategoryCard from '../components/CategoryCard';
+import { API } from '../api';
 
 const Home = () => {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:3000/categories')
+    fetch(`${API}/categories`)
       .then((response) => response.json())
       .then((data) => setCategories(data));
   }, []);

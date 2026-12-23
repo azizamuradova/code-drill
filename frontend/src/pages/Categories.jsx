@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import CategoryCard from '../components/CategoryCard';
+import { API } from '../api';
 
 const DIFFICULTIES = ['all', 'easy', 'medium', 'hard'];
 
@@ -8,7 +9,7 @@ export default function Categories() {
   const [difficulty, setDifficulty] = useState('all');
   const [search, setSearch] = useState('');
   useEffect(() => {
-    fetch('http://localhost:3000/categories')
+    fetch(`${API}/categories`)
       .then((response) => response.json())
       .then((data) => setCategories(data));
   }, []);
