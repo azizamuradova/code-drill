@@ -1,10 +1,10 @@
 import { execFile } from 'node:child_process';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, writeFile, rm, realpath } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildJavaScriptHarness, parseRunnerOutput } from '#services/harness';
 
-const COMMAND = 'node';
+const COMMAND = process.execPath;
 const FILE_NAME = 'main.js';
 export const MAX_CODE_SIZE = 10240;
 export const RUN_TIMEOUT_MS = 3000;
@@ -33,7 +33,7 @@ export async function executeCode({
   validateCodeSize(code);
 
   const harnessContent = buildJavaScriptHarness(code, methodName, testCases);
-  const dir = await mkdtemp(join(tmpdir(), 'codedrill-'));
+  const dir = await realpath(await mkdtemp(join(tmpdir(), 'codedrill-')));
 
   try {
     const filePath = join(dir, FILE_NAME);
@@ -80,8 +80,9 @@ function runInterpreter(filePath, timeoutMs) {
   return new Promise((resolve, reject) => {
     execFile(
       COMMAND,
-      [filePath],
+      ['--permission', `--allow-fs-read=${filePath}`, filePath],
       {
+        env: {},
         timeout: timeoutMs,
         maxBuffer: MAX_OUTPUT_BYTES,
         killSignal: 'SIGKILL',
